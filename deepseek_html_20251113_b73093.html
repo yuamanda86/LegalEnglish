@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>法律英语学习平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .case-controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        select, button {
+            padding: 10px 15px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+        }
+        
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        button:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        section {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            padding: 25px;
+            transition: all 0.3s;
+        }
+        
+        section:hover {
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 10px;
+            color: #3498db;
+        }
+        
+        .case-header {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+        
+        .case-category {
+            background: #3498db;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+        
+        .brief-section {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .section-title {
+            font-weight: 600;
+            color: #3498db;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+        
+        .section-title i {
+            margin-right: 8px;
+        }
+        
+        .section-content {
+            padding: 15px;
+            border: 1px dashed #ddd;
+            border-radius: 6px;
+            min-height: 100px;
+            line-height: 1.6;
+            background: #f8fafc;
+            position: relative;
+        }
+        
+        .section-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 5px;
+        }
+        
+        .section-actions button {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+        }
+        
+        .corpus-category {
+            margin-bottom: 30px;
+        }
+        
+        .corpus-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .corpus-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .corpus-item {
+            background: #f1f8ff;
+            border: 1px solid #d1e7ff;
+            border-radius: 20px;
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            display: flex;
+            align-items: center;
+            min-height: 44px;
+            max-width: 100%;
+            overflow: hidden;
+        }
+        
+        .corpus-item:hover {
+            background: #e1f0ff;
+            transform: translateY(-2px);
+            padding-right: 70px; /* 为按钮腾出空间 */
+        }
+        
+        .corpus-item .item-text {
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .corpus-item .item-actions {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            gap: 5px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .corpus-item:hover .item-actions {
+            opacity: 1;
+        }
+        
+        .corpus-item .item-actions button {
+            padding: 6px 8px;
+            font-size: 0.8rem;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .corpus-item .edit-btn {
+            background: #3498db;
+        }
+        
+        .corpus-item .delete-btn {
+            background: #e74c3c;
+        }
+        
+        .corpus-item .explanation-btn {
+            background: #f39c12;
+        }
+        
+        .add-item {
+            background: transparent;
+            border: 2px dashed #3498db;
+            color: #3498db;
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .designer-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .info-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .info-card h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-card h4 i {
+            margin-right: 8px;
+            color: #3498db;
+        }
+        
+        .designer-name {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .designer-info {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .case-controls, .law-filter {
+                flex-wrap: wrap;
+            }
+            
+            .case-header {
+                justify-content: flex-start;
+            }
+            
+            .corpus-item {
+                padding-right: 16px;
+            }
+            
+            .corpus-item:hover {
+                padding-right: 16px;
+            }
+            
+            .corpus-item .item-actions {
+                opacity: 1;
+                position: static;
+                transform: none;
+                margin-left: 10px;
+            }
+        }
+        
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn-secondary {
+            background: #95a5a6;
+        }
+        
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+        
+        /* 可编辑区域样式 */
+        [contenteditable="true"]:focus {
+            outline: 2px solid #3498db;
+            background: white;
+        }
+        
+        .save-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #2ecc71;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .save-notification.show {
+            opacity: 1;
+        }
+        
+        /* PDF上传区域样式 */
+        .pdf-upload-area {
+            border: 2px dashed #3498db;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+            background: #f8fafc;
+            transition: all 0.3s;
+        }
+        
+        .pdf-upload-area:hover {
+            background: #e8f4fc;
+        }
+        
+        .pdf-upload-area i {
+            font-size: 3rem;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+        
+        .pdf-upload-area p {
+            margin-bottom: 15px;
+            color: #7f8c8d;
+        }
+        
+        .uploaded-pdfs {
+            margin-top: 20px;
+        }
+        
+        .pdf-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .pdf-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .pdf-item .pdf-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .pdf-item .pdf-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .pdf-item .pdf-actions button {
+            padding: 5px 10px;
+            font-size: 0.9rem;
+        }
+        
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .file-input-wrapper input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .file-input-label {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .file-input-label:hover {
+            background: #2980b9;
+        }
+        
+        .delete-btn {
+            background: #e74c3c !important;
+        }
+        
+        .delete-btn:hover {
+            background: #c0392b !important;
+        }
+        
+        .clear-btn {
+            background: #f39c12 !important;
+        }
+        
+        .clear-btn:hover {
+            background: #d35400 !important;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        /* 新增样式：上下布局优化 */
+        .case-brief-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .case-brief-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        @media (max-width: 992px) {
+            .case-brief-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* 删除案件按钮样式 */
+        .delete-case-btn {
+            background: #e74c3c !important;
+        }
+        
+        .delete-case-btn:hover {
+            background: #c0392b !important;
+        }
+        
+        /* 解释模态框样式 */
+        .explanation-modal {
+            max-width: 700px;
+        }
+        
+        .explanation-content {
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+        
+        .explanation-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .explanation-title i {
+            margin-right: 8px;
+            color: #3498db;
+        }
+        
+        .explanation-text {
+            line-height: 1.6;
+            padding: 10px;
+            background: white;
+            border-radius: 4px;
+            border-left: 3px solid #3498db;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>法律英语学习平台</h1>
+            <p class="subtitle">Legal English Learning Platform</p>
+        </header>
+        
+        <div class="controls">
+            <div class="case-controls">
+                <select id="case-select">
+                    <option value="case1">案件一</option>
+                    <option value="case2">案件二</option>
+                    <option value="case3">案件三</option>
+                </select>
+                <button id="new-case-btn"><i class="fas fa-plus"></i> 新建案件</button>
+                <button id="save-case-btn"><i class="fas fa-save"></i> 保存案件</button>
+                <button id="delete-case-btn" class="delete-case-btn"><i class="fas fa-trash"></i> 删除案件</button>
+            </div>
+            
+            <div class="law-filter">
+                <span id="current-law">Constitutional Law(宪法)</span>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <section id="case-brief">
+                <h2><i class="fas fa-gavel"></i> Case Brief</h2>
+                <div class="case-header">
+                    <div class="case-category" id="case-category">Constitutional Law(宪法)</div>
+                </div>
+                
+                <div class="case-brief-container">
+                    <div class="case-brief-column">
+                        <div class="brief-section">
+                            <div class="section-title">
+                                <i class="fas fa-file-alt"></i> Facts (案件事实)
+                            </div>
+                            <div class="section-content" contenteditable="true" id="case-facts">
+                                请在此处输入案件事实...
+                            </div>
+                            <div class="section-actions">
+                                <button class="clear-btn" data-section="facts"><i class="fas fa-trash"></i> 清空</button>
+                            </div>
+                        </div>
+                        
+                        <div class="brief-section">
+                            <div class="section-title">
+                                <i class="fas fa-question-circle"></i> Issue (争议焦点)
+                            </div>
+                            <div class="section-content" contenteditable="true" id="case-issue">
+                                请在此处输入争议焦点...
+                            </div>
+                            <div class="section-actions">
+                                <button class="clear-btn" data-section="issue"><i class="fas fa-trash"></i> 清空</button>
+                            </div>
+                        </div>
+                        
+                        <div class="brief-section">
+                            <div class="section-title">
+                                <i class="fas fa-balance-scale"></i> Rule (法律规则)
+                            </div>
+                            <div class="section-content" contenteditable="true" id="case-rule">
+                                请在此处输入法律规则...
+                            </div>
+                            <div class="section-actions">
+                                <button class="clear-btn" data-section="rule"><i class="fas fa-trash"></i> 清空</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="case-brief-column">
+                        <div class="brief-section">
+                            <div class="section-title">
+                                <i class="fas fa-brain"></i> Reasoning (推理过程)
+                            </div>
+                            <div class="section-content" contenteditable="true" id="case-reasoning">
+                                请在此处输入推理过程...
+                            </div>
+                            <div class="section-actions">
+                                <button class="clear-btn" data-section="reasoning"><i class="fas fa-trash"></i> 清空</button>
+                            </div>
+                        </div>
+                        
+                        <div class="brief-section">
+                            <div class="section-title">
+                                <i class="fas fa-check-circle"></i> Holding (判决结果)
+                            </div>
+                            <div class="section-content" contenteditable="true" id="case-holding">
+                                请在此处输入判决结果...
+                            </div>
+                            <div class="section-actions">
+                                <button class="clear-btn" data-section="holding"><i class="fas fa-trash"></i> 清空</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="corpus">
+                <h2><i class="fas fa-book"></i> 语料库</h2>
+                
+                <div class="corpus-category">
+                    <div class="corpus-header">
+                        <h3>Terms (术语)</h3>
+                        <button class="add-corpus-item" data-type="term"><i class="fas fa-plus"></i> 添加术语</button>
+                    </div>
+                    <div class="corpus-items" id="terms-list">
+                        <!-- 术语将通过JavaScript动态添加 -->
+                    </div>
+                </div>
+                
+                <div class="corpus-category">
+                    <div class="corpus-header">
+                        <h3>Phrases (短语)</h3>
+                        <button class="add-corpus-item" data-type="phrase"><i class="fas fa-plus"></i> 添加短语</button>
+                    </div>
+                    <div class="corpus-items" id="phrases-list">
+                        <!-- 短语将通过JavaScript动态添加 -->
+                    </div>
+                </div>
+                
+                <div class="corpus-category">
+                    <div class="corpus-header">
+                        <h3>Typical Sentences (典型句型)</h3>
+                        <button class="add-corpus-item" data-type="sentence"><i class="fas fa-plus"></i> 添加句型</button>
+                    </div>
+                    <div class="corpus-items" id="sentences-list">
+                        <!-- 句型将通过JavaScript动态添加 -->
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- PDF上传部分 -->
+        <section id="pdf-upload">
+            <h2><i class="fas fa-file-pdf"></i> 判决书上传</h2>
+            
+            <div class="pdf-upload-area">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h3>上传PDF判决书</h3>
+                <p>支持PDF格式文件，最大不超过10MB</p>
+                
+                <div class="file-input-wrapper">
+                    <div class="file-input-label">
+                        <i class="fas fa-file-upload"></i> 选择PDF文件
+                    </div>
+                    <input type="file" id="pdf-file-input" accept=".pdf">
+                </div>
+            </div>
+            
+            <div class="uploaded-pdfs">
+                <h3>已上传的判决书</h3>
+                <div class="pdf-list" id="pdf-list">
+                    <!-- 上传的PDF文件将通过JavaScript动态添加 -->
+                </div>
+            </div>
+        </section>
+        
+        <section id="designer">
+            <h2><i class="fas fa-user-tie"></i> 设计者</h2>
+            
+            <div class="designer-name">余嘉璟</div>
+            
+            <div class="designer-info">
+                <div class="info-card">
+                    <h4><i class="fas fa-tools"></i> 设计工具</h4>
+                    <p>HTML5, CSS3, JavaScript</p>
+                    <p>Visual Studio Code, Adobe XD (原型设计)</p>
+                    <p>Git (版本控制)</p>
+                </div>
+                
+                <div class="info-card">
+                    <h4><i class="fas fa-magic"></i> 设计方法</h4>
+                    <p>用户中心设计(User-Centered Design)</p>
+                    <p>响应式网页设计(Responsive Web Design)</p>
+                    <p>简约设计原则(Minimalist Design Principles)</p>
+                </div>
+                
+                <div class="info-card">
+                    <h4><i class="fas fa-sitemap"></i> 设计过程</h4>
+                    <p>1. 需求分析与内容规划</p>
+                    <p>2. 线框图与原型设计</p>
+                    <p>3. 界面设计与开发</p>
+                    <p>4. DeepSeek AI助手参与设计，经过多次调整尝试</p>
+                    <p>5. 测试与优化</p>
+                </div>
+                
+                <div class="info-card">
+                    <h4><i class="fas fa-lightbulb"></i> 设计理念</h4>
+                    <p>以用户为中心，注重功能性与美观性的平衡</p>
+                    <p>强调简约风格，减少不必要的视觉元素</p>
+                    <p>确保良好的用户体验和易用性</p>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>法律英语学习平台 &copy; 2023 | 设计者: 余嘉璟</p>
+        </footer>
+    </div>
+    
+    <!-- 保存成功提示 -->
+    <div class="save-notification" id="save-notification">
+        <i class="fas fa-check-circle"></i> 数据已成功保存！
+    </div>
+    
+    <!-- 模态框 - 添加/编辑语料项 -->
+    <div class="modal" id="corpus-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">添加术语</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="corpus-form">
+                <div class="form-group">
+                    <label for="item-content">内容</label>
+                    <textarea id="item-content" placeholder="请输入内容..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="item-translation">翻译/解释</label>
+                    <input type="text" id="item-translation" placeholder="请输入翻译或解释...">
+                </div>
+                <div class="form-group">
+                    <label for="item-explanation">详细解释</label>
+                    <textarea id="item-explanation" placeholder="请输入详细解释（仅术语和短语需要）..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancel-btn">取消</button>
+                    <button type="submit" id="save-item-btn">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- 模态框 - 新建案件 -->
+    <div class="modal" id="new-case-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>新建案件</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="new-case-form">
+                <div class="form-group">
+                    <label for="new-case-name">案件名称</label>
+                    <input type="text" id="new-case-name" placeholder="请输入案件名称...">
+                </div>
+                <div class="form-group">
+                    <label for="new-case-law">法律领域</label>
+                    <select id="new-case-law">
+                        <option value="Constitutional Law(宪法)">Constitutional Law(宪法)</option>
+                        <option value="Administrative Law(行政法)">Administrative Law(行政法)</option>
+                        <option value="Criminal Law(刑法)">Criminal Law(刑法)</option>
+                        <option value="Civil Law(民法)">Civil Law(民法)</option>
+                        <option value="Contract Law(合同法)">Contract Law(合同法)</option>
+                        <option value="Tort Law(侵权法)">Tort Law(侵权法)</option>
+                        <option value="Property Law(财产法)">Property Law(财产法)</option>
+                        <option value="Corporate Law(公司法)">Corporate Law(公司法)</option>
+                        <option value="Intellectual Property Law(知识产权法)">Intellectual Property Law(知识产权法)</option>
+                        <option value="Environmental Law(环境法)">Environmental Law(环境法)</option>
+                        <option value="Labor Law(劳动法)">Labor Law(劳动法)</option>
+                        <option value="International Law(国际法)">International Law(国际法)</option>
+                        <option value="Procedural Law(诉讼法)">Procedural Law(诉讼法)</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancel-case-btn">取消</button>
+                    <button type="submit" id="create-case-btn">创建</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 模态框 - 显示解释 -->
+    <div class="modal" id="explanation-modal">
+        <div class="modal-content explanation-modal">
+            <div class="modal-header">
+                <h3 id="explanation-modal-title">术语解释</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="explanation-content">
+                <div class="explanation-title">
+                    <i class="fas fa-font"></i> 内容
+                </div>
+                <div class="explanation-text" id="explanation-content"></div>
+                
+                <div class="explanation-title">
+                    <i class="fas fa-language"></i> 翻译
+                </div>
+                <div class="explanation-text" id="explanation-translation"></div>
+                
+                <div class="explanation-title">
+                    <i class="fas fa-info-circle"></i> 详细解释
+                </div>
+                <div class="explanation-text" id="explanation-text"></div>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" id="close-explanation-btn">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 案件数据
+        const caseData = {
+            case1: {
+                name: "案件一",
+                category: "Constitutional Law(宪法)",
+                facts: "请在此处输入案件事实...",
+                issue: "请在此处输入争议焦点...",
+                rule: "请在此处输入法律规则...",
+                reasoning: "请在此处输入推理过程...",
+                holding: "请在此处输入判决结果...",
+                corpus: {
+                    terms: [
+                        {
+                            content: "judicial review",
+                            translation: "司法审查",
+                            explanation: "司法审查是指法院对政府行为的合法性进行审查的权力。在美国宪法中，这一原则由马伯里诉麦迪逊案确立，允许法院宣布与宪法相抵触的法律无效。"
+                        },
+                        {
+                            content: "writ of mandamus",
+                            translation: "职务执行令书",
+                            explanation: "职务执行令书是一种法院命令，要求政府官员履行其法定职责。这种令状用于强制政府官员执行法律规定的义务。"
+                        },
+                        {
+                            content: "jurisdiction",
+                            translation: "管辖权",
+                            explanation: "管辖权是指法院审理案件的权力和范围。不同类型的管辖权包括对人管辖权、对物管辖权和事项管辖权。"
+                        }
+                    ],
+                    phrases: [
+                        {
+                            content: "Marbury v. Madison established the principle of judicial review.",
+                            translation: "马伯里诉麦迪逊案确立了司法审查原则。",
+                            explanation: "这一短语指的是美国最高法院1803年的里程碑案件，该案件确立了法院有权审查立法行为是否符合宪法的原则。"
+                        },
+                        {
+                            content: "The Constitution is the supreme law of the land.",
+                            translation: "宪法是国家的最高法律。",
+                            explanation: "这一短语强调宪法在美国法律体系中的最高地位，所有其他法律都必须符合宪法规定。"
+                        },
+                        {
+                            content: "It is emphatically the province and duty of the judicial department to say what the law is.",
+                            translation: "明确法律是什么，这显然是司法部门的职权和责任。",
+                            explanation: "这句话出自马伯里诉麦迪逊案，强调了法院解释法律的权威和职责。"
+                        }
+                    ],
+                    sentences: [
+                        "The court held that Section 13 of the Judiciary Act of 1789 was unconstitutional. (法院认为1789年司法法案第13条是违宪的。)",
+                        "The Constitution is a superior paramount law, unchangeable by ordinary means. (宪法是最高法律，不能通过普通方式改变。)",
+                        "A law repugnant to the Constitution is void. (与宪法相抵触的法律是无效的。)"
+                    ]
+                }
+            },
+            case2: {
+                name: "案件二",
+                category: "Constitutional Law(宪法)",
+                facts: "请在此处输入案件事实...",
+                issue: "请在此处输入争议焦点...",
+                rule: "请在此处输入法律规则...",
+                reasoning: "请在此处输入推理过程...",
+                holding: "请在此处输入判决结果...",
+                corpus: {
+                    terms: [],
+                    phrases: [],
+                    sentences: []
+                }
+            },
+            case3: {
+                name: "案件三",
+                category: "Constitutional Law(宪法)",
+                facts: "请在此处输入案件事实...",
+                issue: "请在此处输入争议焦点...",
+                rule: "请在此处输入法律规则...",
+                reasoning: "请在此处输入推理过程...",
+                holding: "请在此处输入判决结果...",
+                corpus: {
+                    terms: [],
+                    phrases: [],
+                    sentences: []
+                }
+            }
+        };
+
+        // 从localStorage加载数据或使用默认数据
+        function loadData() {
+            const savedData = localStorage.getItem('legalEnglishCases');
+            if (savedData) {
+                return JSON.parse(savedData);
+            } else {
+                // 首次使用，保存默认数据
+                saveData(caseData);
+                return caseData;
+            }
+        }
+
+        // 保存数据到localStorage
+        function saveData(data) {
+            localStorage.setItem('legalEnglishCases', JSON.stringify(data));
+            showSaveNotification();
+        }
+
+        // 显示保存成功提示
+        function showSaveNotification() {
+            const notification = document.getElementById('save-notification');
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // 当前选中的案件ID
+        let currentCaseId = 'case1';
+
+        // 初始化页面
+        function init() {
+            const data = loadData();
+            
+            // 填充案件选择下拉框
+            updateCaseSelect(data);
+            
+            // 加载默认案件
+            loadCase(currentCaseId);
+            
+            // 加载PDF列表
+            loadPdfList();
+            
+            // 设置事件监听器
+            setupEventListeners();
+        }
+
+        // 更新案件选择下拉框
+        function updateCaseSelect(data) {
+            const caseSelect = document.getElementById('case-select');
+            caseSelect.innerHTML = '';
+            
+            for (const caseId in data) {
+                const option = document.createElement('option');
+                option.value = caseId;
+                option.textContent = data[caseId].name;
+                caseSelect.appendChild(option);
+            }
+            
+            // 设置当前选中的案件
+            caseSelect.value = currentCaseId;
+        }
+
+        // 加载案件数据到页面
+        function loadCase(caseId) {
+            const data = loadData();
+            const caseInfo = data[caseId];
+            
+            if (!caseInfo) return;
+            
+            // 更新案件信息
+            document.getElementById('case-category').textContent = caseInfo.category;
+            document.getElementById('current-law').textContent = caseInfo.category;
+            document.getElementById('case-facts').textContent = caseInfo.facts;
+            document.getElementById('case-issue').textContent = caseInfo.issue;
+            document.getElementById('case-rule').textContent = caseInfo.rule;
+            document.getElementById('case-reasoning').textContent = caseInfo.reasoning;
+            document.getElementById('case-holding').textContent = caseInfo.holding;
+            
+            // 更新语料库
+            updateCorpusDisplay(caseInfo.corpus);
+            
+            // 更新当前案件ID
+            currentCaseId = caseId;
+        }
+
+        // 更新语料库显示
+        function updateCorpusDisplay(corpus) {
+            // 清空现有内容
+            document.getElementById('terms-list').innerHTML = '';
+            document.getElementById('phrases-list').innerHTML = '';
+            document.getElementById('sentences-list').innerHTML = '';
+            
+            // 添加术语
+            if (corpus.terms && corpus.terms.length > 0) {
+                corpus.terms.forEach(term => {
+                    addCorpusItem('terms-list', term);
+                });
+            } else {
+                document.getElementById('terms-list').innerHTML = '<div class="empty-state">暂无术语，点击上方按钮添加</div>';
+            }
+            
+            // 添加短语
+            if (corpus.phrases && corpus.phrases.length > 0) {
+                corpus.phrases.forEach(phrase => {
+                    addCorpusItem('phrases-list', phrase);
+                });
+            } else {
+                document.getElementById('phrases-list').innerHTML = '<div class="empty-state">暂无短语，点击上方按钮添加</div>';
+            }
+            
+            // 添加句型
+            if (corpus.sentences && corpus.sentences.length > 0) {
+                corpus.sentences.forEach(sentence => {
+                    addCorpusItem('sentences-list', sentence);
+                });
+            } else {
+                document.getElementById('sentences-list').innerHTML = '<div class="empty-state">暂无句型，点击上方按钮添加</div>';
+            }
+        }
+
+        // 添加语料项到列表
+        function addCorpusItem(listId, itemData) {
+            const list = document.getElementById(listId);
+            
+            // 如果当前显示的是空状态，先清除
+            if (list.querySelector('.empty-state')) {
+                list.innerHTML = '';
+            }
+            
+            const item = document.createElement('div');
+            item.className = 'corpus-item';
+            
+            const textSpan = document.createElement('span');
+            textSpan.className = 'item-text';
+            
+            // 根据数据类型设置显示内容
+            if (typeof itemData === 'string') {
+                // 旧格式：字符串
+                textSpan.textContent = itemData;
+            } else {
+                // 新格式：对象
+                textSpan.textContent = itemData.translation ? 
+                    `${itemData.content} (${itemData.translation})` : itemData.content;
+            }
+            
+            const actionsDiv = document.createElement('div');
+            actionsDiv.className = 'item-actions';
+            
+            const editBtn = document.createElement('button');
+            editBtn.className = 'edit-btn';
+            editBtn.innerHTML = '<i class="fas fa-edit"></i>';
+            
+            const deleteBtn = document.createElement('button');
+            deleteBtn.className = 'delete-btn';
+            deleteBtn.innerHTML = '<i class="fas fa-trash"></i>';
+            
+            // 为术语和短语添加解释按钮
+            if (listId === 'terms-list' || listId === 'phrases-list') {
+                const explanationBtn = document.createElement('button');
+                explanationBtn.className = 'explanation-btn';
+                explanationBtn.innerHTML = '<i class="fas fa-info-circle"></i>';
+                actionsDiv.appendChild(explanationBtn);
+                
+                // 添加解释按钮事件
+                explanationBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    showExplanation(itemData);
+                });
+            }
+            
+            actionsDiv.appendChild(editBtn);
+            actionsDiv.appendChild(deleteBtn);
+            
+            item.appendChild(textSpan);
+            item.appendChild(actionsDiv);
+            list.appendChild(item);
+            
+            // 添加编辑事件
+            editBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                editCorpusItem(listId, item, itemData);
+            });
+            
+            // 添加删除事件
+            deleteBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                deleteCorpusItem(listId, item);
+            });
+            
+            // 添加点击查看详情事件
+            item.addEventListener('click', function() {
+                if (typeof itemData === 'string') {
+                    alert(`详情: ${itemData}`);
+                } else {
+                    alert(`详情: ${itemData.content} (${itemData.translation})`);
+                }
+            });
+        }
+
+        // 显示解释
+        function showExplanation(itemData) {
+            const explanationModal = document.getElementById('explanation-modal');
+            const explanationTitle = document.getElementById('explanation-modal-title');
+            const explanationContent = document.getElementById('explanation-content');
+            const explanationTranslation = document.getElementById('explanation-translation');
+            const explanationText = document.getElementById('explanation-text');
+            
+            // 设置模态框标题
+            explanationTitle.textContent = '术语解释';
+            
+            // 设置内容
+            explanationContent.textContent = itemData.content;
+            explanationTranslation.textContent = itemData.translation;
+            explanationText.textContent = itemData.explanation || '暂无详细解释';
+            
+            // 显示模态框
+            explanationModal.style.display = 'flex';
+        }
+
+        // 编辑语料项
+        function editCorpusItem(listId, itemElement, itemData) {
+            // 确定类型
+            let type = '术语';
+            if (listId === 'phrases-list') type = '短语';
+            if (listId === 'sentences-list') type = '句型';
+            
+            // 设置表单值
+            if (typeof itemData === 'string') {
+                // 旧格式：字符串
+                const parts = itemData.split(' (');
+                const content = parts[0];
+                const translation = parts[1] ? parts[1].replace(')', '') : '';
+                
+                document.getElementById('item-content').value = content;
+                document.getElementById('item-translation').value = translation;
+                document.getElementById('item-explanation').value = '';
+            } else {
+                // 新格式：对象
+                document.getElementById('item-content').value = itemData.content;
+                document.getElementById('item-translation').value = itemData.translation;
+                document.getElementById('item-explanation').value = itemData.explanation || '';
+            }
+            
+            document.getElementById('modal-title').textContent = `编辑${type}`;
+            
+            // 显示模态框
+            corpusModal.style.display = 'flex';
+            
+            // 设置表单提交事件
+            corpusForm.onsubmit = function(e) {
+                e.preventDefault();
+                const newContent = document.getElementById('item-content').value;
+                const newTranslation = document.getElementById('item-translation').value;
+                const newExplanation = document.getElementById('item-explanation').value;
+                
+                let updatedItem;
+                
+                // 根据类型决定保存格式
+                if (type === '句型') {
+                    // 句型保持字符串格式
+                    updatedItem = newTranslation ? `${newContent} (${newTranslation})` : newContent;
+                } else {
+                    // 术语和短语使用对象格式
+                    updatedItem = {
+                        content: newContent,
+                        translation: newTranslation,
+                        explanation: newExplanation
+                    };
+                }
+                
+                // 更新显示
+                if (typeof updatedItem === 'string') {
+                    itemElement.querySelector('.item-text').textContent = updatedItem;
+                } else {
+                    itemElement.querySelector('.item-text').textContent = 
+                        updatedItem.translation ? `${updatedItem.content} (${updatedItem.translation})` : updatedItem.content;
+                }
+                
+                // 更新数据
+                const data = loadData();
+                const corpusType = listId.replace('-list', '');
+                const index = Array.from(itemElement.parentElement.children).indexOf(itemElement);
+                data[currentCaseId].corpus[corpusType][index] = updatedItem;
+                
+                // 保存数据
+                saveData(data);
+                
+                // 关闭模态框
+                closeModals();
+            };
+        }
+
+        // 删除语料项
+        function deleteCorpusItem(listId, itemElement) {
+            if (confirm('确定要删除此项吗？')) {
+                // 更新数据
+                const data = loadData();
+                const corpusType = listId.replace('-list', '');
+                const index = Array.from(itemElement.parentElement.children).indexOf(itemElement);
+                data[currentCaseId].corpus[corpusType].splice(index, 1);
+                
+                // 保存数据
+                saveData(data);
+                
+                // 更新显示
+                itemElement.remove();
+                
+                // 如果列表为空，显示空状态
+                const list = document.getElementById(listId);
+                if (list.children.length === 0) {
+                    list.innerHTML = '<div class="empty-state">暂无内容，点击上方按钮添加</div>';
+                }
+            }
+        }
+
+        // 删除案件
+        function deleteCase() {
+            const data = loadData();
+            const caseKeys = Object.keys(data);
+            
+            // 如果只有一个案件，不能删除
+            if (caseKeys.length <= 1) {
+                alert('不能删除最后一个案件！');
+                return;
+            }
+            
+            if (confirm(`确定要删除案件 "${data[currentCaseId].name}" 吗？此操作不可撤销。`)) {
+                // 删除案件
+                delete data[currentCaseId];
+                
+                // 保存数据
+                saveData(data);
+                
+                // 更新当前案件ID为第一个可用案件
+                const newCaseKeys = Object.keys(data);
+                currentCaseId = newCaseKeys[0];
+                
+                // 更新案件选择下拉框
+                updateCaseSelect(data);
+                
+                // 加载新案件
+                loadCase(currentCaseId);
+                
+                alert('案件已成功删除！');
+            }
+        }
+
+        // 加载PDF列表
+        function loadPdfList() {
+            const pdfList = document.getElementById('pdf-list');
+            pdfList.innerHTML = '';
+            
+            const savedPdfs = localStorage.getItem('legalEnglishPdfs');
+            if (savedPdfs) {
+                const pdfs = JSON.parse(savedPdfs);
+                
+                pdfs.forEach((pdf, index) => {
+                    const pdfItem = document.createElement('div');
+                    pdfItem.className = 'pdf-item';
+                    
+                    pdfItem.innerHTML = `
+                        <div class="pdf-info">
+                            <i class="fas fa-file-pdf" style="color: #e74c3c;"></i>
+                            <span>${pdf.name}</span>
+                        </div>
+                        <div class="pdf-actions">
+                            <button class="view-pdf" data-index="${index}">查看</button>
+                            <button class="delete-pdf" data-index="${index}">删除</button>
+                        </div>
+                    `;
+                    
+                    pdfList.appendChild(pdfItem);
+                });
+                
+                // 添加查看和删除事件
+                document.querySelectorAll('.view-pdf').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const index = this.getAttribute('data-index');
+                        const pdfs = JSON.parse(localStorage.getItem('legalEnglishPdfs'));
+                        const pdf = pdfs[index];
+                        
+                        // 在新窗口打开PDF
+                        const newWindow = window.open();
+                        newWindow.document.write(`
+                            <html>
+                                <head><title>${pdf.name}</title></head>
+                                <body style="margin: 0; padding: 0;">
+                                    <embed src="${pdf.data}" type="application/pdf" width="100%" height="100%">
+                                </body>
+                            </html>
+                        `);
+                    });
+                });
+                
+                document.querySelectorAll('.delete-pdf').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const index = this.getAttribute('data-index');
+                        const pdfs = JSON.parse(localStorage.getItem('legalEnglishPdfs'));
+                        pdfs.splice(index, 1);
+                        localStorage.setItem('legalEnglishPdfs', JSON.stringify(pdfs));
+                        loadPdfList();
+                    });
+                });
+            } else {
+                pdfList.innerHTML = '<div class="empty-state">暂无上传的PDF文件</div>';
+            }
+        }
+
+        // 设置事件监听器
+        function setupEventListeners() {
+            // 案件选择变化
+            const caseSelect = document.getElementById('case-select');
+            caseSelect.addEventListener('change', function() {
+                loadCase(this.value);
+            });
+            
+            // 保存案件按钮
+            const saveCaseButton = document.getElementById('save-case-btn');
+            saveCaseButton.addEventListener('click', function() {
+                const data = loadData();
+                
+                // 更新当前案件数据
+                data[currentCaseId].facts = document.getElementById('case-facts').textContent;
+                data[currentCaseId].issue = document.getElementById('case-issue').textContent;
+                data[currentCaseId].rule = document.getElementById('case-rule').textContent;
+                data[currentCaseId].reasoning = document.getElementById('case-reasoning').textContent;
+                data[currentCaseId].holding = document.getElementById('case-holding').textContent;
+                
+                // 保存数据
+                saveData(data);
+            });
+            
+            // 删除案件按钮
+            const deleteCaseButton = document.getElementById('delete-case-btn');
+            deleteCaseButton.addEventListener('click', deleteCase);
+            
+            // PDF上传处理
+            const pdfFileInput = document.getElementById('pdf-file-input');
+            pdfFileInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                
+                if (!file) return;
+                
+                if (file.type !== 'application/pdf') {
+                    alert('请上传PDF文件');
+                    return;
+                }
+                
+                if (file.size > 10 * 1024 * 1024) {
+                    alert('文件大小不能超过10MB');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const pdfData = e.target.result;
+                    
+                    // 获取已保存的PDF列表
+                    let savedPdfs = localStorage.getItem('legalEnglishPdfs');
+                    if (!savedPdfs) {
+                        savedPdfs = [];
+                    } else {
+                        savedPdfs = JSON.parse(savedPdfs);
+                    }
+                    
+                    // 添加新PDF
+                    savedPdfs.push({
+                        name: file.name,
+                        data: pdfData,
+                        uploadDate: new Date().toLocaleDateString()
+                    });
+                    
+                    // 保存到localStorage
+                    localStorage.setItem('legalEnglishPdfs', JSON.stringify(savedPdfs));
+                    
+                    // 重新加载PDF列表
+                    loadPdfList();
+                    
+                    alert('PDF文件上传成功！');
+                };
+                
+                reader.readAsDataURL(file);
+                
+                // 重置文件输入
+                e.target.value = '';
+            });
+            
+            // 清空Case Brief部分内容
+            document.querySelectorAll('.clear-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const section = this.getAttribute('data-section');
+                    const contentElement = document.getElementById(`case-${section}`);
+                    
+                    if (confirm('确定要清空此部分内容吗？')) {
+                        contentElement.textContent = '';
+                        
+                        // 更新数据
+                        const data = loadData();
+                        data[currentCaseId][section] = '';
+                        
+                        // 保存数据
+                        saveData(data);
+                    }
+                });
+            });
+            
+            // 模态框控制
+            setupModalControls();
+        }
+
+        // 设置模态框控制
+        function setupModalControls() {
+            const corpusModal = document.getElementById('corpus-modal');
+            const newCaseModal = document.getElementById('new-case-modal');
+            const explanationModal = document.getElementById('explanation-modal');
+            const closeModalButtons = document.querySelectorAll('.close-modal');
+            const cancelButtons = document.querySelectorAll('.btn-secondary');
+            const addCorpusButtons = document.querySelectorAll('.add-corpus-item');
+            const newCaseButton = document.getElementById('new-case-btn');
+            const corpusForm = document.getElementById('corpus-form');
+            const newCaseForm = document.getElementById('new-case-form');
+            const closeExplanationBtn = document.getElementById('close-explanation-btn');
+            
+            // 打开语料库模态框（添加新项）
+            addCorpusButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const type = this.getAttribute('data-type');
+                    const modalTitle = document.getElementById('modal-title');
+                    
+                    if (type === 'term') {
+                        modalTitle.textContent = '添加术语';
+                    } else if (type === 'phrase') {
+                        modalTitle.textContent = '添加短语';
+                    } else if (type === 'sentence') {
+                        modalTitle.textContent = '添加句型';
+                    }
+                    
+                    // 重置表单
+                    corpusForm.reset();
+                    corpusModal.style.display = 'flex';
+                    
+                    // 设置表单提交事件
+                    corpusForm.onsubmit = function(e) {
+                        e.preventDefault();
+                        const content = document.getElementById('item-content').value;
+                        const translation = document.getElementById('item-translation').value;
+                        const explanation = document.getElementById('item-explanation').value;
+                        
+                        let newItem;
+                        
+                        // 根据类型决定保存格式
+                        if (type === 'sentence') {
+                            // 句型保持字符串格式
+                            newItem = translation ? `${content} (${translation})` : content;
+                        } else {
+                            // 术语和短语使用对象格式
+                            newItem = {
+                                content: content,
+                                translation: translation,
+                                explanation: explanation
+                            };
+                        }
+                        
+                        // 确定添加到哪个列表
+                        let listId = 'terms-list';
+                        if (type === 'phrase') listId = 'phrases-list';
+                        if (type === 'sentence') listId = 'sentences-list';
+                        
+                        // 添加到显示
+                        addCorpusItem(listId, newItem);
+                        
+                        // 更新数据
+                        const data = loadData();
+                        const corpusType = listId.replace('-list', '');
+                        if (!data[currentCaseId].corpus[corpusType]) {
+                            data[currentCaseId].corpus[corpusType] = [];
+                        }
+                        data[currentCaseId].corpus[corpusType].push(newItem);
+                        
+                        // 保存数据
+                        saveData(data);
+                        
+                        closeModals();
+                    };
+                });
+            });
+            
+            // 打开新建案件模态框
+            newCaseButton.addEventListener('click', function() {
+                newCaseModal.style.display = 'flex';
+            });
+            
+            // 关闭模态框
+            function closeModals() {
+                corpusModal.style.display = 'none';
+                newCaseModal.style.display = 'none';
+                explanationModal.style.display = 'none';
+            }
+            
+            closeModalButtons.forEach(button => {
+                button.addEventListener('click', closeModals);
+            });
+            
+            cancelButtons.forEach(button => {
+                button.addEventListener('click', closeModals);
+            });
+            
+            closeExplanationBtn.addEventListener('click', closeModals);
+            
+            // 点击模态框外部关闭
+            window.addEventListener('click', function(event) {
+                if (event.target === corpusModal || 
+                    event.target === newCaseModal || 
+                    event.target === explanationModal) {
+                    closeModals();
+                }
+            });
+            
+            // 新建案件表单提交
+            newCaseForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const caseName = document.getElementById('new-case-name').value;
+                const caseLaw = document.getElementById('new-case-law').value;
+                
+                if (!caseName) {
+                    alert('请输入案件名称');
+                    return;
+                }
+                
+                // 创建新案件ID
+                const newCaseId = 'case' + Date.now();
+                
+                // 创建新案件数据
+                const data = loadData();
+                data[newCaseId] = {
+                    name: caseName,
+                    category: caseLaw,
+                    facts: "请在此处输入案件事实...",
+                    issue: "请在此处输入争议焦点...",
+                    rule: "请在此处输入法律规则...",
+                    reasoning: "请在此处输入推理过程...",
+                    holding: "请在此处输入判决结果...",
+                    corpus: {
+                        terms: [],
+                        phrases: [],
+                        sentences: []
+                    }
+                };
+                
+                // 保存数据
+                saveData(data);
+                
+                // 更新案件选择下拉框
+                updateCaseSelect(data);
+                
+                // 选择新案件
+                document.getElementById('case-select').value = newCaseId;
+                loadCase(newCaseId);
+                
+                closeModals();
+            });
+        }
+
+        // 初始化页面
+        init();
+    </script>
+</body>
+</html>
